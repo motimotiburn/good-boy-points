@@ -66,7 +66,7 @@ button:focus-visible,input:focus-visible{outline:3px dashed var(--pur);outline-o
 
 /* анимации */
 .bob{position:absolute;inset:0;animation:bob 1.2s steps(1) infinite}
-.bob svg { transform: translate(35%, -50%); }
+.bob svg { transform: translate(35%, -50%) scale(2); }
 @keyframes bob{0%{transform:translateY(0)}50%{transform:translateY(-2.8%)}}
 .tf2,.tf3{opacity:0}
 .tf1{animation:fa 1.6s infinite}.tf2{animation:fb 1.6s infinite}.tf3{animation:fc 1.6s infinite}
