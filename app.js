@@ -162,7 +162,6 @@ const BLINK = { ox: 16, oy: 19, rows: [
     "WWWWWWWWWWW......WWWWWWWWWWW",
     "WWWWWWWWWWW......WWWWWWWWWWW"
 ] };
-const BLINK = {"ox": 13, "oy": 18, "rows": ["WWWWW..............WWWWW", "WWWWW..............WWWWW", "WWWWW..............WWWWW", "WWWWW..............WWWWW", "KWWWK..............KWWWK", "WKKKW..............WKKKW", "WWWWW..............WWWWW"]};
 const PAW_ROWS = {
   "add": [
     "..............................",
@@ -277,15 +276,15 @@ const SPR = {
   spark: ['..P..', '..P..', 'PPPPP', '..P..', '..P..']
 };
 const PALS = [
-  { P: '#ffb3c6', B: '#a67c52' }, // розовый + коричневый
-  { P: '#ffd0dc', B: '#8b5a2b' }, // светло-розовый + темно-коричневый
-  { P: '#ff9fb8', B: '#c18c5d' }  // ярко-розовый + светлый коричневый
+  { P: '#ffb3c6', B: '#a67c52' },
+  { P: '#ffd0dc', B: '#8b5a2b' },
+  { P: '#ff9fb8', B: '#c18c5d' }
 ];
 function sprite(name, pal, scale) {
   const r = SPR[name];
   return `<svg viewBox="0 0 ${r[0].length} ${r.length}" ${scale ? `width="${r[0].length * scale}" height="${r.length * scale}"` : ''} shape-rendering="crispEdges">${px(r, pal)}</svg>`;
 }
-function skinSvg(s) { // содержимое слоя для скина
+function skinSvg(s) {
   if (s.image_url.startsWith('builtin:')) {
     const a = SKIN_ART[s.image_url.slice(8)];
     return a ? a.map(p => px(p.rows, p.pal, false, p.oy, p.ox)).join('') : '';
