@@ -332,9 +332,16 @@ function renderShop() {
 }
 $('#shop').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
-    if (b.dataset.act === 'try') {
-    skins.forEach(skin => { if (skin.id !== s.id) skin.is_worn = false; });
-    s.is_worn = !s.is_worn;
+  if (b.dataset.act === 'try') {
+    // Снимаем все скины
+    skins.forEach(skin => skin.is_worn = false);
+    // Надеваем/снимаем выбранный
+    s.is_worn = !s.is_worn; 
+    
+    // ВОТ ЭТА СТРОЧКА ПЕРЕРИСОВЫВАЕТ БАРСА:
+    $('#worn').innerHTML = skins.filter(skin => skin.is_worn).map(skin => `<g>${skinSvg(skin)}</g>`).join('');
+    
+    // Перерисовываем магазин
     renderShop();
     return;
   }
