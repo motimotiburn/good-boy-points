@@ -65,7 +65,8 @@ button:focus-visible,input:focus-visible{outline:3px dashed var(--pur);outline-o
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 /* анимации */
-.bob { position: absolute; inset: 0; animation: bob 1.2s steps(1) infinite; display: flex; align-items: center; justify-content: center; transform: scale(1); }
+.bob{position:absolute;inset:0;animation:bob 1.2s steps(1) infinite}
+.bob svg { transform: translate(20%, 20%) scale(1.5); transform-origin: top left; }
 @keyframes bob{0%{transform:translateY(0)}50%{transform:translateY(-2.8%)}}
 .tf2,.tf3{opacity:0}
 .tf1{animation:fa 1.6s infinite}.tf2{animation:fb 1.6s infinite}.tf3{animation:fc 1.6s infinite}
