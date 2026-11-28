@@ -42,7 +42,10 @@ button:focus-visible,input:focus-visible{outline:3px dashed var(--pur);outline-o
 .stage{position:relative;width:min(82vw,420px);aspect-ratio:64/72;overflow:hidden;background:#fff;border:4px solid var(--pur2)}
 .stage svg,.chibi-custom{position:absolute;inset:0;width:100%;height:100%}
 .coins{font-size:11px}.coins b{color:var(--pur)}
-.shop li{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:10px;background:#fff;border:2px solid var(--pur2);font-size:10px}
+.shop li{display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:10px; background:#fff; border:2px solid var(--pur2); font-size:10px}
+.shop li svg { flex-shrink: 0; }
+.shop li div { flex-grow: 1; }
+.shop li button { flex-shrink: 0; margin-left: 4px; }
 .shop .ico{width:48px;height:48px;background:var(--pink3);border:2px solid var(--pur2)}
 .shop small{display:block;color:#eeb5c4;font-size:8px;margin-top:6px}
 .buy{font-size:9px;padding:10px 12px}
