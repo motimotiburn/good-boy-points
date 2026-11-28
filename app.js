@@ -332,19 +332,43 @@ function renderShop() {
 }
 $('#shop').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
-    if (b.dataset.act === 'try') {
-    // Снимаем все остальные скины
-    skins.forEach(skin => { if (skin.id !== s.id) skin.is_worn = false; });
-    // Переключаем выбранный
+  if (b.dataset.act === 'try') {
+    // Просто переключаем флаг "надет" у этого скина
     s.is_worn = !s.is_worn;
     
-    // 1. Принудительно обновляем слой скинов на барсе
+    // Если он стал надетым, снимаем остальные (чтобы не было каши)
+    if (s.is_worn) {
+      skins.forEach(skin => {
+        if (skin.id !== s.id) skin.is_worn = false;
+      });
+    }
+
+    // Вручную формируем HTML для SVG-слоя
+    let html = '';
+    skins.forEach(skin => {
+      if (skin.is_worn) {
+        // Если скин встроенный (очки, шарф), рисуем его через pixel-art функцию
+        if (skin.image_url.startsWith('builtin:')) {
+          const art = SKIN_ART[skin.image_url.slice(8)];
+          if (art) {
+            art.forEach(p => {
+              html += px(p.rows, p.pal, false, p.oy, p.ox);
+            });
+          }
+        } else {
+          // Если это ссылка на картинку
+          html += `<image href="${esc(skin.image_url)}" x="0" y="-8" width="64" height="72"/>`;
+        }
+      }
+    });
+
+    // Вставляем в слой worn
     const wornLayer = document.getElementById('worn');
     if (wornLayer) {
-      wornLayer.innerHTML = skins.filter(skin => skin.is_worn).map(skin => `<g>${skinSvg(skin)}</g>`).join('');
+      wornLayer.innerHTML = html;
     }
-    
-    // 2. Обновляем кнопки в магазине
+
+    // Перерисовываем магазин (чтобы кнопка «Снять» появилась)
     renderShop();
     return;
   }
