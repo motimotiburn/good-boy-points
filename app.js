@@ -387,9 +387,6 @@ $('#blink').innerHTML = px(BLINK.rows, BARS_PAL, false, BLINK.oy, BLINK.ox);
 document.querySelectorAll('[data-paw]').forEach(e => e.innerHTML = pawSvg(e.dataset.paw));
 $('#body').innerHTML = px(BARS, BARS_PAL);
 $('#tail').innerHTML = TAIL.map((t, i) => `<g class="tf tf${i + 1}">${px(t.rows, BARS_PAL, false, t.oy, t.ox)}</g>`).join('');
-const img = $('#chibiImg');           // своя картинка вместо рисунка
-img.onload = () => { img.hidden = false; $('#base').style.display = 'none'; };
-img.src = 'chibi.png';
 
 /* цветочки и плавающие штучки */
 $('#garden').innerHTML = Array.from({ length: 9 }, (_, i) =>
