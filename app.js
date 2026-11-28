@@ -322,15 +322,22 @@ function renderShop() {
   $('#worn').innerHTML = skins.filter(s => s.is_worn).map(s => `<g>${skinSvg(s)}</g>`).join('');
   $('#shop').innerHTML = skins.length ? skins.map(s => {
     const can = balance >= s.price;
-    const btn = s.is_owned
+        const btn = s.is_owned
       ? `<button class="buy on" data-act="wear" data-id="${s.id}">${s.is_worn ? 'Снять' : 'Надеть'}</button>`
-      : `<button class="buy" data-act="buy" data-id="${s.id}" ${can ? '' : 'disabled'}>Купить</button>`;
+      : `<button class="buy" data-act="try" data-id="${s.id}">Примерить</button>
+         <button class="buy" data-act="buy" data-id="${s.id}" ${can ? '' : 'disabled'}>Купить</button>`;
     return `<li><svg class="ico" viewBox="0 -8 64 72" shape-rendering="crispEdges">${skinSvg(s)}</svg>
       <div>${esc(s.name)}<small>${s.is_owned ? 'куплено' : s.price + ' поинтов'}</small></div>${btn}</li>`;
   }).join('') : '<li class="empty">Скинов нет. Запусти setup.sql</li>';
 }
 $('#shop').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.act === 'try') {
+    skins.forEach(skin => { if (skin.id !== s.id) skin.is_worn = false; });
+    s.is_worn = !s.is_worn;
+    renderShop();
+    return;
+  }
   const s = skins.find(x => x.id === b.dataset.id); if (!s) return;
   b.disabled = true;
   if (b.dataset.act === 'buy') {
