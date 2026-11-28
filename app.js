@@ -332,35 +332,53 @@ function renderShop() {
 }
 $('#shop').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
+  
+  // 1. Сразу находим скин (это исправляет ошибку "s is not defined")
+  const s = skins.find(x => x.id === b.dataset.id); 
+  if (!s) return;
+
+  // 2. Логика примерки
   if (b.dataset.act === 'try') {
-    // Просто переключаем флаг "надет" у этого скина
     s.is_worn = !s.is_worn;
     
-    // Если он стал надетым, снимаем остальные (чтобы не было каши)
     if (s.is_worn) {
       skins.forEach(skin => {
         if (skin.id !== s.id) skin.is_worn = false;
       });
     }
 
-    // Вручную формируем HTML для SVG-слоя
     let html = '';
     skins.forEach(skin => {
       if (skin.is_worn) {
-        // Если скин встроенный (очки, шарф), рисуем его через pixel-art функцию
         if (skin.image_url.startsWith('builtin:')) {
           const art = SKIN_ART[skin.image_url.slice(8)];
-          if (art) {
-            art.forEach(p => {
-              html += px(p.rows, p.pal, false, p.oy, p.ox);
-            });
-          }
+          if (art) art.forEach(p => { html += px(p.rows, p.pal, false, p.oy, p.ox); });
         } else {
-          // Если это ссылка на картинку
           html += `<image href="${esc(skin.image_url)}" x="0" y="-8" width="64" height="72"/>`;
         }
       }
     });
+
+    const wornLayer = document.getElementById('worn');
+    if (wornLayer) wornLayer.innerHTML = html;
+
+    renderShop();
+    return;
+  }
+
+  // 3. Логика покупки и надевания
+  b.disabled = true;
+  if (b.dataset.act === 'buy') {
+    if (balance < s.price) return;
+    let r = await sb.from('points_log').insert({ amount: -s.price, reason: 'Покупка: ' + s.name });
+    if (!r.error) r = await sb.from('skins').update({ is_owned: true, is_worn: true }).eq('id', s.id);
+    if (r.error) toast('Ошибка: ' + r.error.message);
+  } else {
+    const r = await sb.from('skins').update({ is_worn: !s.is_worn }).eq('id', s.id);
+    if (r.error) toast('Ошибка: ' + r.error.message);
+  }
+  await Promise.all([loadPoints(), loadSkins()]);
+});
 
     // Вставляем в слой worn
     const wornLayer = document.getElementById('worn');
