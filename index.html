@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Good Boy Points</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="fx" id="fx" aria-hidden="true"></div>
+<main>
+  <header class="win">
+    <div class="bar"><span><i class="paw"></i> good_boy_points.exe</span><b>_ □ ×</b></div>
+    <nav class="body tabs">
+      <button class="tab on" data-tab="home">Баланс</button>
+      <button class="tab" data-tab="chibi">Чиби</button>
+    </nav>
+  </header>
+
+  <section id="home">
+    <div class="win">
+      <div class="bar"><span>balance.txt</span><b>_ □ ×</b></div>
+      <div class="body center">
+        <div class="label">Good Boy Points</div>
+        <div id="balance" class="balance">…</div>
+        <div class="row">
+          <button class="pawbtn" id="btnAdd" aria-label="Добавить"><span data-paw="add"></span><span class="pl">Добавить</span></button>
+          <button class="pawbtn" id="btnSub" aria-label="Снять"><span data-paw="sub"></span><span class="pl">Снять</span></button>
+        </div>
+        <div class="garden" id="garden" aria-hidden="true"></div>
+      </div>
+    </div>
+    <div class="win">
+      <div class="bar"><span>history.log</span><b>_ □ ×</b></div>
+      <div class="body"><ul id="history" class="history"></ul></div>
+    </div>
+  </section>
+
+  <section id="chibi" hidden>
+    <div class="win">
+      <div class="bar"><span>untitled</span><b>_ □ ×</b></div>
+      <div class="body center grid">
+        <div class="stage" id="stage">
+          <div class="bob">
+            <svg id="base" viewBox="0 0 128 128" shape-rendering="crispEdges"><g id="tail"></g><g id="body"></g><g id="blink" class="blink"></g></svg>
+            <svg id="worn" viewBox="0 0 128 128" shape-rendering="crispEdges"></svg>
+          </div>
+        </div>
+        <div class="coins">Поинтов: <b id="balance2">0</b></div>
+      </div>
+    </div>
+    <div class="win">
+      <div class="bar"><span>skin_shop.exe</span><b>_ □ ×</b></div>
+      <div class="body"><ul id="shop" class="shop"></ul></div>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="overlay" hidden>
+  <div class="win err">
+    <div class="bar"><span id="mTitle">Error</span><b>×</b></div>
+    <div class="body">
+      <p id="mText"></p>
+      <label>Количество<input id="mAmount" inputmode="numeric" maxlength="6" autocomplete="off"></label>
+      <label>Причина<input id="mReason" maxlength="120" autocomplete="off"></label>
+      <p id="mErr" class="errmsg"></p>
+      <div class="row">
+        <button class="btn good" id="mOk">ОК</button>
+        <button class="btn" id="mCancel">Отмена</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast" class="toast" hidden></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+</body>
+</html>

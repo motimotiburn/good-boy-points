@@ -1,0 +1,90 @@
+:root{--bg:#fffbfc;--grid:#fff1f4;--pur:#f9a8bd;--pur2:#ffd8e2;--pink:#ffc3d2;--pink2:#ffe8ee;--pink3:#fff7f9;--ink:#b05675;--good:#a8e6c4;--bad:#ffa3b8}
+*{box-sizing:border-box;image-rendering:pixelated}
+html{font-size:12px}
+body{margin:0;font-family:'Press Start 2P',monospace;color:var(--ink);background:var(--bg);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:16px 16px;line-height:1.6}
+main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:20px 14px 60px;display:grid;gap:22px}
+section{display:grid;gap:22px}
+[hidden]{display:none!important}
+
+.win{background:var(--pink3);border:4px solid var(--pur);
+  box-shadow:inset 0 0 0 2px #fff,inset 0 0 0 4px var(--pink),6px 6px 0 var(--pur2)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;color:#fff;font-size:10px;
+  background:#f9a8bd;border-bottom:4px solid var(--pur);text-shadow:2px 2px 0 #e27e9c}
+.bar b{font-weight:400;letter-spacing:2px}
+.body{padding:18px}
+.center{text-align:center}
+.row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+.tabs{display:flex;gap:12px;padding:12px}
+.tab,.btn,.buy{font:inherit;color:var(--ink);cursor:pointer;background:var(--pink2);
+  border:4px solid var(--pur);box-shadow:inset 0 0 0 2px #fff,4px 4px 0 var(--pur2);padding:12px 16px;font-size:11px}
+.tab{flex:1}
+.tab.on{background:#ffb7c8;color:#fff;text-shadow:2px 2px 0 #e27e9c}
+.btn{font-size:14px;padding:16px 20px;display:inline-flex;align-items:center;gap:10px}
+.btn.good{background:#aeeccb}
+.btn.bad{background:#ffb0c0}
+.btn:active,.tab:active,.buy:active{transform:translate(4px,4px);box-shadow:inset 0 0 0 2px #fff,0 0 0 var(--pur2)}
+button:focus-visible,input:focus-visible{outline:3px dashed var(--pur);outline-offset:3px}
+
+.label{font-size:11px;margin-bottom:10px}
+.balance{font-size:clamp(36px,12vw,72px);margin:10px 0 24px;color:var(--pur);text-shadow:4px 4px 0 var(--pink2)}
+.balance.neg{color:#e0527a}
+
+.history,.shop{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.history li{display:grid;grid-template-columns:auto auto 1fr;gap:12px;align-items:baseline;padding:10px;background:#fff;border:2px solid var(--pur2);font-size:10px}
+.history .date{color:#eeb5c4;font-size:8px}
+.history .plus{color:#3fbf7f}.history .minus{color:#e0527a}
+.history .why{overflow-wrap:anywhere}
+.empty{font-size:10px;text-align:center;padding:10px;color:#eeb5c4}
+
+.grid{display:grid;gap:14px;justify-items:center}
+.stage{position:relative;width:min(82vw,420px);aspect-ratio:64/72;overflow:hidden;background:#fff;border:4px solid var(--pur2)}
+.stage svg,.chibi-custom{position:absolute;inset:0;width:100%;height:100%}
+.coins{font-size:11px}.coins b{color:var(--pur)}
+.shop li{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:10px;background:#fff;border:2px solid var(--pur2);font-size:10px}
+.shop .ico{width:48px;height:48px;background:var(--pink3);border:2px solid var(--pur2)}
+.shop small{display:block;color:#eeb5c4;font-size:8px;margin-top:6px}
+.buy{font-size:9px;padding:10px 12px}
+.buy:disabled{background:#f6ebee;color:#c4adb5;border-color:#e3cdd5;box-shadow:inset 0 0 0 2px #fff;cursor:not-allowed}
+.buy.on{background:#aeeccb}
+
+.overlay{position:fixed;inset:0;background:rgba(255,150,170,.3);display:grid;place-items:center;padding:16px;z-index:10}
+.err{width:min(420px,100%)}
+.err p{font-size:10px;margin:0 0 14px}
+.err label{display:block;font-size:9px;margin-bottom:14px}
+.err input{display:block;width:100%;margin-top:8px;font:inherit;font-size:12px;padding:10px;border:3px solid var(--pur);background:#fff;color:var(--ink);box-shadow:inset 3px 3px 0 var(--pink2)}
+.err .errmsg{color:#e0527a;min-height:1em}
+.err .btn{font-size:11px;padding:12px 18px}
+
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--pur);color:#fff;padding:12px 16px;font-size:10px;border:4px solid var(--pink);z-index:20;max-width:90vw}
+
+.paw{display:inline-block;width:20px;height:18px;flex:none}
+.paw svg{width:100%;height:100%}
+@media(max-width:480px){.history li{grid-template-columns:1fr auto}.history .why{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* анимации */
+.bob{position:absolute;inset:0;animation:bob 1.2s steps(1) infinite}
+@keyframes bob{0%{transform:translateY(0)}50%{transform:translateY(-2.8%)}}
+.tf2,.tf3{opacity:0}
+.tf1{animation:fa 1.6s infinite}.tf2{animation:fb 1.6s infinite}.tf3{animation:fc 1.6s infinite}
+@keyframes fa{0%,24.99%{opacity:1}25%,100%{opacity:0}}
+@keyframes fb{0%,24.99%{opacity:0}25%,49.99%{opacity:1}50%,74.99%{opacity:0}75%,100%{opacity:1}}
+@keyframes fc{0%,49.99%{opacity:0}50%,74.99%{opacity:1}75%,100%{opacity:0}}
+.garden{display:flex;justify-content:space-around;align-items:flex-end;margin:26px -6px -6px;padding-top:6px;border-bottom:6px solid var(--pink2);overflow:hidden}
+.garden .fl{display:block;transform-origin:50% 100%;animation:sway 1.6s steps(1) infinite}
+.garden svg{display:block;width:100%;height:auto}
+@keyframes sway{0%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.fx{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.float{position:absolute;bottom:-50px;opacity:0;animation:floatUp 14s steps(45) infinite}
+@keyframes floatUp{0%{transform:translate(0,0);opacity:0}8%{opacity:.8}90%{opacity:.8}100%{transform:translate(var(--dx),-115vh);opacity:0}}
+
+.blink{opacity:0;animation:blink 4.5s infinite}
+@keyframes blink{0%,93%{opacity:0}94%,97%{opacity:1}98%,100%{opacity:0}}
+.pawbtn{font:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;width:150px}
+.pawbtn svg{width:150px;height:140px;display:block;filter:drop-shadow(4px 4px 0 var(--pur2))}
+.pawbtn .pl{font-size:11px}
+.pawbtn:hover svg{animation:pawhop .6s steps(1) infinite}
+@keyframes pawhop{0%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.pawbtn:active svg{animation:none;transform:translateY(5px)}
