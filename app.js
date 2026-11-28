@@ -91,24 +91,12 @@ $('#shop').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
   const s = skins.find(x => x.id === b.dataset.id); if (!s) return;
   
- $('#shop').addEventListener('click', async e => {
-  const b = e.target.closest('button'); if (!b || b.disabled) return;
-  
-  // 1. Сначала находим скин
-  const s = skins.find(x => x.id === b.dataset.id); if (!s) return;
-
-  // 2. Потом идет блок примерки (он должен быть ВНУТРИ функции)
   if (b.dataset.act === 'try') {
     s.is_worn = !s.is_worn;
     if (s.is_worn) { skins.forEach(skin => { if (skin.id !== s.id) skin.is_worn = false; }); }
     renderShop();
     return;
   }
-
-  // 3. Дальше уже покупка
-  b.disabled = true;
-  if (b.dataset.act === 'buy') {
-    // ...
 
   b.disabled = true;
   if (b.dataset.act === 'buy') {
