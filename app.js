@@ -91,13 +91,28 @@ $('#shop').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b || b.disabled) return;
   const s = skins.find(x => x.id === b.dataset.id); if (!s) return;
   
-  if (b.dataset.act === 'try') {
-    s.is_worn = !s.is_worn;
-    if (s.is_worn) { skins.forEach(skin => { if (skin.id !== s.id) skin.is_worn = false; }); }
+   if (b.dataset.act === 'try') {
+    s.is_worn = !s.is_worn; // просто переключаем этот скин
+    
+    let html = '';
+    skins.forEach(skin => {
+      if (skin.is_worn) {
+        if (skin.image_url.startsWith('builtin:')) {
+          const art = SKIN_ART[skin.image_url.slice(8)];
+          if (art) art.forEach(p => { html += px(p.rows, p.pal, false, p.oy, p.ox); });
+        } else {
+          html += `<image href="${esc(skin.image_url)}" x="0" y="-8" width="64" height="72"/>`;
+        }
+      }
+    });
+
+    const wornLayer = document.getElementById('worn');
+    if (wornLayer) wornLayer.innerHTML = html;
+
     renderShop();
     return;
   }
-
+  
   b.disabled = true;
   if (b.dataset.act === 'buy') {
     if (balance < s.price) return;
